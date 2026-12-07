@@ -26,7 +26,7 @@ This guide is for process engineers, operators, deployment teams, and administra
 !!! note "Applicable interface and illustrations"
     This guide is based on device Web interfaces captured in November and December 2026. The device application, algorithm plugins, device Web interface, and cloud Web interface must be compatible. Optional features depend on the controls available on your device. Addresses, names, times, and reference counts in the illustrations are examples.
 
-    The OCR walkthrough uses the Chinese AX650N interface with English captions. Names and instructions entered by users are project data: changing the interface language does not automatically translate them. In the example, 橡胶锤 means “rubber mallet,” 工具工作区 means “tool work area,” and 人工确认完成 means “operator confirmation.”
+    The OCR walkthrough was recorded on an AX650N with English controls, step names and region names. Names and instructions entered by users are project data: changing the interface language does not automatically translate them. In the example, 橡胶锤 means “rubber mallet,” 工具工作区 means “tool work area,” and 人工确认完成 means “operator confirmation.”
 
 Click an illustration to open the image viewer. Choose **Fit to window** or **Original 100%**, use **+/−** to zoom, and press **Esc** or **Close** to return to your reading position. A browser new-tab modifier click still opens the raw original. A screenshot showing “Awaiting detection” or “Not validated” illustrates that state; it does not certify a successful acceptance test.
 
@@ -132,7 +132,7 @@ Identify whether a figure shows configuration, references, an operation setup, o
 
 The interface figures are freshly captured native lossless PNGs. The article fits them to its column; open Original 100% to read small controls. Screenshot dimensions do not create extra video detail: the workbench source is 800 × 320 and the hand example is 480 × 480. Text already embedded in the video is not automatically rewritten when the page language changes.
 
-Use your own station names and verify the real page afterward. Screenshot states are not your current state. Chapters primarily use their corresponding interface captures; section 2.7 labels shared Chinese images and gives English control names. Download the [sample footage](#quickstart--use-the-accompanying-sample-recording); see [credits](#reference--7-sample-and-screenshot-credits).
+Use your own station names and verify the real page afterward. Screenshot states are not your current state. The English examples show the controls used in each procedure. Download the [sample footage](#quickstart--use-the-accompanying-sample-recording); see [credits](#reference--7-sample-and-screenshot-credits).
 
 **Next: [Chapter 2: complete five-minute quick-start example →](#five-minute-quickstart)**
 
@@ -142,7 +142,7 @@ Use your own station names and verify the real page afterward. Screenshot states
 
 This chapter contains **2.1–2.6, object detection plus operator confirmation**, and **[2.7, the complete toolbox, hand-action, and operator-review example](#five-minute-hand-example)**. Complete the basics, then the hand example before consulting tool details. Follow the first example in order: **upload video → draw a rubber mallet → check and improve recognition → configure an automatic step and an operator step → validate each stage → validate the whole plan → save → operate the station**. Each section explains the exact action, expected result, and recovery when the result differs.
 
-“Five-minute” describes the short learning route. Your first careful walkthrough, uploads, scans, and device validation take additional time. The new screenshots are native lossless PNG captures, mostly **3840 × 2160**; click an image to inspect it at 100%. The workbench video is 800 × 320 and the hand example is 480 × 480; a larger screenshot does not add video detail. Images in 2.1–2.6 show English controls; 2.7 identifies shared Chinese captures. User-defined names remain Chinese in this recorded example; they do not change when the interface language changes.
+“Five-minute” describes the short learning route. Your first careful walkthrough, uploads, scans, and device validation take additional time. The new screenshots are native lossless PNG captures, mostly **3840 × 2160**; click an image to inspect it at 100%. The workbench video is 800 × 320 and the hand example is 480 × 480; a larger screenshot does not add video detail. The walkthroughs show English controls. User-defined names remain Chinese in this recorded example; they do not change when the interface language changes.
 
 **Download first: [workbench-60s.mp4 — 60 seconds, approximately 9.5 MB](../../assets/sop/workbench-60s.mp4).** Use the mallet with a wooden handle and black head. Starting with one object makes it easier to understand automatic and human completion. See the [source and license credits](#reference--7-sample-and-screenshot-credits).
 
@@ -377,7 +377,7 @@ In the 10–16 s interval, watch the mallet in its inspection area and the ready
   <track kind="captions" src="../../assets/sop/ax-live-en-mallet-s1-en.vtt" srclang="en" label="English" default>
 </video>
 
-[Watch the motion-focused recording (Chinese interface)](../../assets/sop/ax-live-zh-mallet-s1-motion.mp4)
+[Open the English stage recording](../../assets/sop/ax-live-en-mallet-s1.mp4)
 
 1. Select the mallet-ready step and find its own timeline at the bottom of the stage. Choose **Validation range**, not the main clip above.
 2. Click its start time, enter **10**, then **Save**. Click its end time, enter **16**, then **Save**.
@@ -514,7 +514,7 @@ The recording shows hands working around a toolbox. We check **visible hand-to-t
 | Ranges | All stage validation and demonstration ranges, and the whole-plan range: **0–31.2 s**; stages still execute in order |
 | Time limit | 0 for all three steps |
 
-The unmodified video is from FraunhoferIPK's IndEgo dataset under CC BY 4.0; see [credits](#reference--7-sample-and-screenshot-credits). New UI images are native **3840 × 2160 lossless PNGs**, linked to their originals. The video remains 480 × 480. The same observed run supplies the Chinese and English guide. Some action/result images retain the Chinese UI; this section gives their English control names. User-entered Chinese task and step names are deliberately unchanged when the interface language changes.
+The unmodified video is from FraunhoferIPK's IndEgo dataset under CC BY 4.0; see [credits](#reference--7-sample-and-screenshot-credits). New UI images are native **3840 × 2160 lossless PNGs**, linked to their originals. The video remains 480 × 480. The control examples below use the English interface. The [original toolbox run](../../zh/sop/index.md#five-minute-hand-example) preserves the individual reference trials, scores and station receipts. User-entered Chinese task and step names are deliberately unchanged when the interface language changes.
 
 **Watch the action first.** Follow the hand relative to the toolbox as the lid opens. In the exercise below you will use these two targets to build the check. This is the original input recording.
 
@@ -526,14 +526,14 @@ The unmodified video is from FraunhoferIPK's IndEgo dataset under CC BY 4.0; see
 
 1. Download the MP4 above. Play it locally and confirm it shows a black toolbox opening/closing and the operator's hands for about 31 seconds. Do not substitute the mallet recording or a webpage thumbnail.
 2. In task management click **Add Task → SOP Workflow**.
-3. Choose the option for checking **hand operations**, described as combining hands, objects, and operation order. Enter the task name from the table and choose **Create and edit**.
-4. Click **Arrange** on the canvas. The same video input must feed **Prompt Detection** and **Hand Landmarks**, with both detection-result connections entering **SOP Workflow**. SOP status then goes to OSD. Keep both branches.
+3. Enter the task name from the table and choose **Create and Edit**. In the step toolbar, open **Detection settings** and add object checks and hand recognition.
+4. Return to the steps, then configure the toolbox and hand conditions below. If you inspect the task canvas, you can see both sources feeding the same SOP.
 
-[![H-01: choose the hand-and-object creation mode; Chinese UI from the actual task creation.](../../assets/sop/zh-h01-create-hand-task.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h01-create-hand-task.png)
+[![H-01 · Add object checks and hand recognition in the station settings.](../../assets/sop/ax-ocr-en-settings-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-en-settings-4k.png)
 
 [![H-02: the English canvas shows Hand Landmarks and Prompt Detection feeding the same SOP.](../../assets/sop/en-h02-hand-input-graph.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/en-h02-hand-input-graph.png)
 
-**Checkpoint:** both algorithm nodes and their connections are present. If the hand source is missing, check the creation mode or add the supported source using [hand-source settings](#hand-operations). Naming an object reference “hand” does not provide hand landmarks.
+**Checkpoint:** both algorithm nodes and their connections are present. If the hand source is missing, add the supported source using [hand-source settings](#hand-operations). Naming an object reference “hand” does not provide hand landmarks.
 
 #### 2.7.2 Open the editor and upload the complete local file
 
@@ -543,7 +543,7 @@ The unmodified video is from FraunhoferIPK's IndEgo dataset under CC BY 4.0; see
 4. Play and pause. Check the picture and **0:31.2** duration. After seeking, wait until the new picture is actually visible before capturing a reference.
 5. For your own on-site material, use **Record**, choose the camera, record the complete operation, stop and save, then check playback. Use the downloadable file first to reproduce this particular exercise.
 
-[![H-03: the uploaded complete file, its picture, and its 31.2-second timeline; Chinese UI.](../../assets/sop/zh-h03-video-loaded.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h03-video-loaded.png)
+[![H-03 · The local video and timeline after upload, shown with the workbench sample.](../../assets/sop/en-q05-video-ready.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/en-q05-video-ready.png)
 
 **Checkpoint:** editor validation reads the uploaded file directly. **Do not create an RTSP publisher for editor validation.** The configured network camera/source is a separate requirement for station operation later.
 
@@ -554,7 +554,7 @@ The unmodified video is from FraunhoferIPK's IndEgo dataset under CC BY 4.0; see
 3. In the target-name field enter `工具箱`, then click **Add to this step** and wait for reference storage to finish.
 4. Check there is one logical toolbox and one primary reference. In the original 480 × 480 image, the example rectangle is approximately **(202,280)–(409,425)**. These are image coordinates to help identify the object, not browser-window coordinates to click blindly.
 
-[![H-04: the closed toolbox primary reference at 28.8 seconds; Chinese UI.](../../assets/sop/zh-h04-closed-reference.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h04-closed-reference.png)
+[![H-04 · Target image and reference controls. Use the closed toolbox as the primary reference for this exercise.](../../assets/sop/en-10-target-reference.png){loading="lazy" decoding="async" width="2650" height="1935"}](../../assets/sop/en-10-target-reference.png)
 
 **Recovery:** cancel and redraw if the reference contains the whole table. Wait for saving rather than repeatedly adding duplicate targets.
 
@@ -567,8 +567,6 @@ The unmodified video is from FraunhoferIPK's IndEgo dataset under CC BY 4.0; see
 5. Seeking may have changed the main clip start. Use **Expand range to include all stages**, or edit the endpoints, to restore **0–31.2 s**.
 6. Save this two-reference baseline: **Done → Confirm if shown → outer Save**. Wait, then reopen the editor. The following frame-trial exercise can now be cancelled without losing this baseline.
 
-[![H-05: save the open case as another view of the same object; Chinese UI.](../../assets/sop/zh-h05-open-reference.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h05-open-reference.png)
-
 [![H-06: the saved English editor confirms two references and zero pending additions.](../../assets/sop/en-h04-two-references.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/en-h04-two-references.png)
 
 **Checkpoint:** two views do not mean two physical objects. Each reference uses detection capacity, but both views belong to the same logical toolbox.
@@ -580,7 +578,7 @@ The unmodified video is from FraunhoferIPK's IndEgo dataset under CC BY 4.0; see
 3. In the observed scan, those two frames had a best candidate around **0.21**, below the **25%** trial threshold, and therefore zero retained after rules. Yellow is a low-score candidate to review, not a satisfied SOP condition. Zero retained candidates does not establish that the physical toolbox is absent.
 4. Choose the actual image situation: target present but missed/low-score → **Target present: add boxes**; clear image with no target → the clear-and-absent choice; indeterminate occlusion/blur → **Unclear**.
 
-[![H-07: actual low-score candidates around 0.21 fall below 25%; Chinese UI.](../../assets/sop/zh-h19-low-score-frame.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h19-low-score-frame.png)
+[![H-07 · Read the candidate details for a selected frame. This control example uses the mallet recording.](../../assets/sop/en-q30-candidate-details.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/en-q30-candidate-details.png)
 
 **Checkpoint:** a candidate score is not plan accuracy. “11/11 generated” is not “all 11 images manually accepted.” See [2.2](#five-minute-recognition) for the full recognition workflow.
 
@@ -592,7 +590,7 @@ The unmodified video is from FraunhoferIPK's IndEgo dataset under CC BY 4.0; see
 4. Read **New-box trial** and the per-box results. The detected position must correspond to the human box. In this actual trial, **one box remained unmatched and the same-frame trial did not pass**. Do not call it successful just because a colored box appears.
 5. **The final tutorial plan keeps the original two references.** Do not adopt this failed trial box. Choose **Finish** to return to the target area and check Pending. Cancel this unadopted editor draft using the bottom **Cancel**, then reopen the saved baseline and verify References: 2, Pending: 0. Do not save the trial draft over the validated configuration.
 
-[![H-08: the actual failed temporary-reference trial; no automatic adoption took place.](../../assets/sop/zh-h21-frame-trial-result.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h21-frame-trial-result.png)
+[![H-08 · Draw the missing box and test the current frame. The illustrated controls use the mallet sample.](../../assets/sop/en-q12-human-box.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/en-q12-human-box.png)
 
 !!! note "When should a new box be adopted and applied?"
     For your own material, choose a clear representative view, correct the box, and retest. Once the reference content and detected position are correct, explicitly **Adopt boxes**, then **Recheck** the current target. Repeat stage and whole-plan validation for the changed references, followed by **Done → Confirm if shown → outer Save**. A successful same-frame trial does not validate other frames. Do not merely lower the threshold to obtain a green result. This example can complete its conditions during valid action intervals with its two clear references; it does not require adding this failed trial reference.
@@ -614,7 +612,7 @@ The toolbox is detected. The stage passes, 1/1.
 3. Open **How is this step completed? → Settings**, choose **Complete automatically after visual detection**, **Must be continuously satisfied**, and **0.8 s**.
 4. Keep Time limit **0**. Set both this stage's **Validation range** and **Demonstration** to **0–31.2 s**.
 
-[![H-09: stage 1 uses a continuous 0.8-second object check; Chinese UI.](../../assets/sop/zh-h06-object-auto.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h06-object-auto.png)
+[![H-09 · The continuous detection control set to 0.8 seconds in the workbench example.](../../assets/sop/en-q16-auto-completion.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/en-q16-auto-completion.png)
 
 **Checkpoint:** the preview says hold 0.8 seconds → conditions met, not operator review. Keep this stage before the hand stage, not in an arbitrary-order group.
 
@@ -634,8 +632,6 @@ The toolbox is detected. The stage passes, 1/1.
 3. In target B choose **工具箱 · Object detection**, check the A/B choices, then **Add spatial relation**.
 4. Click **Near** in the diagram. Check the relation type is **Hand near object**. Set both target regions to **Full frame**.
 5. Open **More settings**, keeping the proximity range at **25%**. This distance varies with object size; it is neither 25 centimetres nor the hand confidence threshold.
-
-[![H-10: choose a hand as A and the same toolbox as B; Chinese selection dialog.](../../assets/sop/zh-h08-hand-select.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h08-hand-select.png)
 
 [![H-11: English hand-near relationship, full-frame scope, and relative distance setting.](../../assets/sop/en-h09-near-rule.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/en-h09-near-rule.png)
 
@@ -671,7 +667,7 @@ Review the running video and confirm the step. The result appears in the stage c
 3. Set both stage ranges **0–31.2 s**. Check the left list contains toolbox ready → hand near toolbox → operator review, three stages with one step each.
 4. **Done → Confirm if shown → outer Save**, wait, then reopen. Check all three stages, References: 2, Pending: 0. Temporary unadopted trial boxes must not enter this final version.
 
-[![H-13: the independent operator-confirmation stage; Chinese UI from actual authoring.](../../assets/sop/zh-h11-manual-stage.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h11-manual-stage.png)
+[![H-13 · Operator confirmation and written instructions for a manual step.](../../assets/sop/en-q18-manual-stage.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/en-q18-manual-stage.png)
 
 <a id="ax-hand-validation"></a>
 
@@ -687,14 +683,12 @@ Follow the hand and toolbox in the lower-left video, then check the stage result
   <track kind="captions" src="../../assets/sop/ax-live-en-toolbox-s2-en.vtt" srclang="en" label="English" default>
 </video>
 
-[Watch the motion-focused recording (Chinese interface)](../../assets/sop/ax-live-zh-toolbox-s2-motion.mp4)
+[Open the English hand-stage recording](../../assets/sop/ax-live-en-toolbox-s2.mp4)
 
 1. Select **手靠近工具箱**, check its **Validation range: 0–31.2 s**, then click **Validate stage** under that stage.
 2. Wait for detection and inspect the real output, hand/toolbox condition reasons, and duration progress. Status rings and relationship highlights follow actual states; animation and input-processing progress are not pass criteria.
 3. After the clip ends, return to editing and inspect that stage's checks and reasons. The observed run processed **312 frames**, completed **1/1**, and satisfied the hand-to-object distance relation.
 4. The first stage has the same entry for its object check. A standalone operator stage needs confirmation while its validation is running. Separate stage passes do not establish whole-plan ordering; continue below.
-
-[![H-14: actual hand-stage result, 312 frames and 1/1; Chinese UI explicitly limits this to a stage review.](../../assets/sop/zh-h12-hand-stage-pass.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h12-hand-stage-pass.png)
 
 **Recovery:** distinguish missing/invalid hand detection, missing toolbox, unmet distance, insufficient accumulated duration, and invalid input before changing anything. Review ambiguous-object observations against the image; they are not reliable count/absence evidence.
 
@@ -714,13 +708,11 @@ The object and hand checks advance automatically. Operator confirmation complete
 2. Wait for actual replay. **工具箱就绪** then **手靠近工具箱** should become **Completed**. The current third step becomes **人工核对完成 / Waiting for confirmation**.
 3. Read the right-side instructions and inspect the image. While replay is still active and the button is available, click **I reviewed the video; confirm this step** once, then wait for the returned state. A click, temporarily disabled button, or automatic scroll into view is not acknowledgment.
 4. Verify the third step actually becomes **Operator confirmed**. If it still waits, read the error/receipt notice. Use offered status-recheck or original-request retry controls as directed, without repeatedly submitting. If replay ends without applied confirmation, retain the 2/3 result and rerun after returning to editing; do not relabel it as passed afterward.
-5. Wait for the complete file to finish. Require **3/3 completed**, **Operator confirmed** on the last step, and the message that this clip's SOP conditions are satisfied. The successful record processed all **312 frames**. Two earlier attempts did not obtain completed confirmation; the image below is the later applied result.
+5. Wait for the complete file to finish. Require **3/3 completed**, **Operator confirmed** on the last step, and the message that this clip's SOP conditions are satisfied. The successful record processed all **312 frames**. Two earlier attempts did not obtain completed confirmation; the recorded result is the later applied confirmation.
 
-[![H-15: during replay, two automatic steps are complete and the final step has a distinct confirmation button; Chinese UI.](../../assets/sop/zh-h13-whole-manual.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h13-whole-manual.png)
+[![H-15 · Operator confirmation during editor playback, shown with the two-step workbench plan.](../../assets/sop/en-q23-plan-manual-ready.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/en-q23-plan-manual-ready.png)
 
-[![H-16: actual full-plan terminal result, 3/3 and the last step operator-confirmed; Chinese UI.](../../assets/sop/zh-h15-whole-pass.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h15-whole-pass.png)
-
-**Read the other notices too:** this example retains three ambiguous physical-identity observations. Independent sampling also reports an unsupported detection-source path. The formal replay's 3/3 result does not turn those into successful recognition-quality or sampling acceptance. The screenshot preserves the notices; this is not commercial accuracy certification.
+**Read the other notices too:** this example retains three ambiguous physical-identity observations. Independent sampling also reports an unsupported detection-source path. The formal replay's 3/3 result does not turn those into successful recognition-quality or sampling acceptance. The original run preserves the notices; this is not commercial accuracy certification.
 
 #### 2.7.14 Finish, save, and reopen the actual task
 
@@ -729,7 +721,7 @@ The object and hand checks advance automatically. Operator confirmation complete
 3. On the task canvas click **Save** and wait for saving to finish. Reopen SOP Workflow: its summary should say **Steps: 3**. Reopen the editor and check References: 2, Pending: 0 and the configuration table.
 4. If the reopened draft differs from the validated version, investigate; an earlier screenshot does not validate later edits.
 
-[![H-20: the saved SOP summary still contains three steps, version 3, after reopening; Chinese UI.](../../assets/sop/zh-h22-saved-summary.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h22-saved-summary.png)
+[![H-20 · Save the task from its canvas, then reopen the SOP to check the saved step count.](../../assets/sop/en-23-save-task.png){loading="lazy" decoding="async" width="2459" height="1935"}](../../assets/sop/en-23-save-task.png)
 
 #### 2.7.15 Run one station workpiece from automatic checks to human review
 
@@ -740,13 +732,13 @@ The object and hand checks advance automatically. Operator confirmation complete
 5. After **3/3**, this example still requires **Finish workpiece**. Verify **Workpiece ended / Workpiece completed in compliance**. Verified steps and an ended workpiece are two distinct checkpoints.
 6. Stop your own tutorial task after practising. **Start workpiece** begins the next item; it does not merely display the previous result.
 
-[![H-17: the station before starting the workpiece; Chinese UI.](../../assets/sop/zh-h16-station-ready.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h16-station-ready.png)
+[![H-17 · Station controls before starting, shown with the workbench plan.](../../assets/sop/en-q27-station-ready.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/en-q27-station-ready.png)
 
-[![H-18: both automatic steps are verified; the third retains the operator button; Chinese UI.](../../assets/sop/zh-h17-station-manual.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h17-station-manual.png)
+[![H-18 · The station is waiting for operator confirmation in this workbench example.](../../assets/sop/en-q28-station-manual.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/en-q28-station-manual.png)
 
-[![H-19: the same station workpiece has ended, all three steps verified, completed in compliance; Chinese UI.](../../assets/sop/zh-h18-station-completed.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/zh-h18-station-completed.png)
+[![H-19 · The completed workpiece in the workbench example.](../../assets/sop/en-q29-station-completed.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/en-q29-station-completed.png)
 
-**Reading the station images:** the authentic captures retain a connecting/stalled display notice. They illustrate the step controls and acknowledged workpiece outcome, not proof of continuously healthy video. Refresh and wait for a live picture before inspecting or starting the next workpiece.
+The English station images illustrate the same operator controls in the two-step workbench example. The [three-step toolbox run](../../zh/sop/index.md#five-minute-hand-example) includes the original station receipts and connection notices.
 
 **Recovery:** if the picture is stalled, use **Refresh video**, wait for recovery, and inspect again; refreshing does not reset the workpiece. If confirmation outcome is unknown, **Recheck status** before retrying the original request when allowed. Do not start another workpiece to conceal an uncertain result. Pause, interruption, and operator-waiting animations are not completed steps.
 
@@ -1310,7 +1302,7 @@ The toolbar lists available objects, regions, and hands. Selecting one does not 
 
 **Detection settings** manages station-wide capability and handedness. A step's checks and completion controls define its business requirements. Adding a hand source does not make every step a hand operation.
 
-[![Detection settings dialog](../../assets/sop/en-16-detection-settings.png){loading="lazy" decoding="async" width="2650" height="1935"}](../../assets/sop/en-16-detection-settings.png)
+[![Station detection settings on AX650N, with object, hand, person and OCR sources](../../assets/sop/ax-ocr-en-settings-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-en-settings-4k.png)
 
 See [Toolbar and drag operations](#toolbar-and-drag) for addition, replacement, removal, and undo.
 
@@ -1840,30 +1832,9 @@ If no proposal is available, read which evidence is missing. No proposal is not 
 
 ### 6.13 Detection settings dialog {#control-reference--13-detection-settings-dialog}
 
-Choose [object, hand, person, or OCR checks](#step-checks) as the step requires. The illustration below shows the object and hand settings.
+Choose the sources your station needs. After connecting OCR, add a label or numeric condition only to the steps that need it. The card shows how many steps use that source. [Configure label and meter checks](#ocr-labels-and-readings).
 
-<div class="sop-ui-map sop-ui-map--detail" style="aspect-ratio:148400/92880" markdown="1">
-
-[![Figure C10 · Detection settings: objects, hands, and optional advanced sources](../../assets/sop/en-16-detection-settings.png){style="position:absolute;max-width:none;width:178.571429%;height:auto;left:-39.285714%;top:-54.166667%;" loading="lazy" decoding="async" width="2650" height="1935"}](../../assets/sop/en-16-detection-settings.png)
-
-<span class="sop-ui-pin" style="left:3.571429%;top:27.083333%" aria-hidden="true">1</span>
-<span class="sop-ui-pin" style="left:3.571429%;top:52.083333%" aria-hidden="true">2</span>
-<span class="sop-ui-pin" style="left:3.571429%;top:64.583333%" aria-hidden="true">3</span>
-<span class="sop-ui-pin" style="left:3.571429%;top:79.166667%" aria-hidden="true">4</span>
-<span class="sop-ui-pin" style="left:96.428571%;top:91.666667%" aria-hidden="true">5</span>
-
-</div>
-
-<p class="sop-map-caption">Figure C10 · Detection settings: objects, hands, and optional advanced sources. Numbers are manual location aids, not product buttons. Open the image for the unmodified capture; the following tables explain the controls.</p>
-
-| Marker | Location and control group |
-|---|---|
-| **1** | Upper card: object capability and affected-step count |
-| **2** | Middle card: hand-recognition state and purpose |
-| **3** | Add hand recognition: shown when not yet added |
-| **4** | Advanced settings: manage shared recognition sources when needed |
-| **5** | Back to steps: return to editing; does not save the task |
-
+[![Station detection settings on AX650N, with object, hand, person and OCR sources](../../assets/sop/ax-ocr-en-settings-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-en-settings-4k.png)
 
 | Control | Purpose | Important detail |
 |---|---|---|
@@ -1872,6 +1843,8 @@ Choose [object, hand, person, or OCR checks](#step-checks) as the step requires.
 | Do not distinguish left/right | Avoid handedness constraints | Prefer Either hand |
 | Distinguish left/right | Expose directional targets | Still requires actual calibration |
 | Swap left/right | Correct verified reversed labels | Recheck after camera changes |
+| Person presence | Connect the person detector | Choose a zone and presence or absence in the relevant step |
+| Text recognition (OCR) | Connect the shared OCR source | Set the expected label, a numeric range, or an exact value in each step |
 | Advanced source settings | Manage shared sources | Inspect impact before applying |
 | Apply to N steps | Apply chosen source to listed uses | Not necessarily only this step |
 | Remove unused source | Remove unreferenced capability | Confirm no active references |
@@ -2445,7 +2418,7 @@ Suppose assembly may begin only while someone is at the bench. Define “a perso
 
 1. Open **Edit steps → Detection settings** and find **Person presence**. Select **Add person checks**. Once the source shows as added, select **Back to steps**. If it is already added, go straight back. If the control reports that the detector is missing or support is unconfirmed, check the device capability first.
 
-    [![Add person checks to the plan in Station detection settings.](../../assets/sop/en-person-source.png){loading="lazy" decoding="async" width="3840" height="3120"}](../../assets/sop/en-person-source.png)
+    [![Station detection settings on AX650N, with object, hand, person and OCR sources](../../assets/sop/ax-ocr-en-settings-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-en-settings-4k.png)
 
 2. Select the relevant step. Open **Checks in this step → Edit → Add check**. Select **Person** in the picker, then **Add selected**. For “someone is at the bench and the fixture is ready,” select both Person and the existing fixture target, then choose **Satisfy all conditions at the same time**.
 
@@ -2484,6 +2457,10 @@ For “which hand approaches the fixture,” use [hand actions](#hand-operations
 
 At a packing station, the first step verifies that the model label reads `AB-001`. The second checks that a meter reads between 20 and 25. Both appear in the same camera view and can share one OCR source. Give each step its own region and acceptance condition so the operator can see what the station is waiting for.
 
+Open **Detection settings** in the step toolbar. Under **Person presence**, select **Text recognition (OCR) → Connect OCR**. Return to the steps. You can also add the first label or numeric check directly in a step. Both entry points use the same OCR source.
+
+[![Station detection settings on AX650N, with object, hand, person and OCR sources](../../assets/sop/ax-ocr-en-settings-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-en-settings-4k.png)
+
 ##### 9.2.4.1 Choose the condition {#ocr-conditions}
 
 | Process requirement | Set up the step | Acceptance |
@@ -2497,13 +2474,13 @@ Text matching preserves case, punctuation, internal spaces and leading zeros. Or
 
 ##### 9.2.4.2 Load the recording and mark the regions {#ocr-regions}
 
-1. Create a general SOP task or open an existing one. Open the step editor and arrange two steps in order. In the example the step names mean “Verify model label” and “Check meter reading”.
+1. Create a general SOP task or open an existing one. Open the step editor and arrange two steps in order. In the example the steps are named “Verify model label” and “Check meter reading”.
 2. In the video area, upload a local recording that shows both the label and the meter clearly. You can also use an existing local recording. Camera configuration can wait until you prepare the saved task for live operation.
 3. Pause on a sharp frame. Use the region drawing control to outline the model label. Leave a little space around its characters and name the region, for example “Model label”. Keep any other copy of the same text outside the region.
 4. Draw a separate “Meter display” region around the whole reading. Include the sign, decimal point and final digit. Exclude the serial number, date and other displays.
 5. Scrub through the clip. Check frames at the beginning and end of product movement as well as the reference frame. If a digit leaves the box, adjust the region or camera angle before validation.
 
-[![Separate model and meter regions on the AX local-video canvas](../../assets/sop/ax-ocr-regions-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-regions-4k.png)
+[![Separate model and meter regions on the AX local-video canvas](../../assets/sop/ax-ocr-en-regions-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-en-regions-4k.png)
 
 ##### 9.2.4.3 Verify the complete model label {#ocr-label}
 
@@ -2512,7 +2489,7 @@ Text matching preserves case, punctuation, internal spaces and leading zeros. Or
 3. Set the check region to “Model label”. A full-frame check could also match a label elsewhere in the picture.
 4. Validate a clip containing `AB-0011` followed by `AB-001`. The former should leave the step waiting and the latter should pass. For a Chinese status label, try `不合格` followed by `合格`.
 
-[![Expected label and region in the AX step editor](../../assets/sop/ax-ocr-label-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-label-4k.png)
+[![Expected label and region in the AX step editor](../../assets/sop/ax-ocr-en-label-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-en-label-4k.png)
 
 ##### 9.2.4.4 Configure the meter range or exact value {#ocr-reading}
 
@@ -2522,9 +2499,9 @@ Text matching preserves case, punctuation, internal spaces and leading zeros. Or
 4. For a set point or selector position, choose the exact-value option and enter the value once, for example `23.5`. A numeric reading of `23.50` passes and `23.51` waits.
 5. Check the relationship diagram before saving. It should show either the interval 20–25 or an equality condition with 23.5, according to your process.
 
-[![Inclusive lower and upper bounds in the AX step editor](../../assets/sop/ax-ocr-range-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-range-4k.png)
+[![Inclusive lower and upper bounds in the AX step editor](../../assets/sop/ax-ocr-en-range-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-en-range-4k.png)
 
-[![One exact numeric value in the AX step editor](../../assets/sop/ax-ocr-exact-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-exact-4k.png)
+[![One exact numeric value in the AX step editor](../../assets/sop/ax-ocr-en-exact-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-en-exact-4k.png)
 
 ##### 9.2.4.5 Validate the recording, then run the saved task {#ocr-validation}
 
@@ -2542,12 +2519,12 @@ Text matching preserves case, punctuation, internal spaces and leading zeros. Or
 | Meter showed `31.0` | The second step waited because 31.0 exceeded 25. |
 | Meter changed to `23.5` | The second step passed. The workpiece was recorded as compliant when finished. |
 
-The editor validated a local file. The controlled live station received the same recording over RTSP. The screenshots and walkthrough below were captured directly from the Chinese-language browser running on the AX650N at 3840 × 2160. The source clip is 4K. The editor on this board plays a 1920 × 1080 preview proxy. The station results above come from the running OCR and SOP components. English captions are available in the player.
+The editor validated a local file. The controlled live station received the same recording over RTSP. The screenshots and walkthrough below were captured directly from the English-language browser running on the AX650N at 3840 × 2160. The source clip is 4K. The editor on this board plays a 1920 × 1080 preview proxy. The station results above come from the running OCR and SOP components. English captions are available in the player.
 
-The walkthrough trims loading pauses and holds on the recorded region and label settings so you can read the fields.
+The recording trims loading pauses and holds each setting long enough to read it.
 
-<video data-sop-demo controls muted playsinline preload="none" width="3840" height="2160" poster="../../assets/sop/ax-ocr-range-4k.png" aria-label="Configure label and numeric checks on AX650N">
-  <source src="../../assets/sop/ax-ocr-workbench-4k.mp4" type="video/mp4">
+<video data-sop-demo controls muted playsinline preload="none" width="3840" height="2160" poster="../../assets/sop/ax-ocr-en-range-4k.png" aria-label="Configure label and numeric checks on AX650N">
+  <source src="../../assets/sop/ax-ocr-en-workbench-4k.mp4" type="video/mp4">
   <track kind="captions" srclang="en" label="English" src="../../assets/sop/ax-ocr-workbench-en.vtt" default>
   <track kind="captions" srclang="zh" label="中文" src="../../assets/sop/ax-ocr-workbench-zh.vtt">
 </video>
@@ -2560,7 +2537,7 @@ The walkthrough trims loading pauses and holds on the recorded region and label 
 | The label is visible but the model never matches | Enlarge the original frame. Compare the full line, leading zeros and final character. For `AB-001`, validate rejection of `AB-0011` and acceptance of the correct label. |
 | The editor reports insufficient device storage | Check the partition that holds SOP media on the box. Make room for both the original video and the playback proxy, select the retry control, then confirm that the main player can play and seek before validating a clip. |
 
-[Open the original 4K walkthrough](../../assets/sop/ax-ocr-workbench-4k.mp4)
+[Open the original 4K walkthrough](../../assets/sop/ax-ocr-en-workbench-4k.mp4)
 
 ### 9.3 Check selected regions {#rules-and-regions--3-check-selected-regions}
 
@@ -2720,7 +2697,7 @@ Do not enable hand checks simply because hands happen to appear in the recording
 4. Return to the stage and check the available hand tools, such as either hand, left hand, and right hand.
 5. Keep the correct object-detection source. A hand-object relationship needs evidence from both sources.
 
-[![Figure 1: Hand-recognition entry in station detection settings](../../assets/sop/en-16-detection-settings.png){loading="lazy" decoding="async" width="2650" height="1935"}](../../assets/sop/en-16-detection-settings.png)
+[![Station detection settings on AX650N, with object, hand, person and OCR sources](../../assets/sop/ax-ocr-en-settings-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-en-settings-4k.png)
 
 Detection settings are shared by the station and saved with the task. Adding a source does not automatically require hands in every step; configure the steps that need them.
 
@@ -3376,7 +3353,7 @@ Read the recording results in order: pass, fail, pass, with one process exceptio
 
 **Compare the device results.** In this AX local-video validation, the per-workpiece results show **pass, fail, pass**, with zero undetermined pieces and one process exception. The pending state on the left belongs to the step panel. Expand the recording results on the right to reconcile the three pieces. The change to official production totals was zero.
 
-[View the device results (Chinese UI)](../../assets/sop/three-piece-device-results.jpg) · [Download this three-workpiece practice clip](../../assets/sop/station-three-pieces.mp4)
+[Watch the English three-workpiece run](../../assets/sop/ax-live-en-pieces-full.mp4) · [Download this three-workpiece practice clip](../../assets/sop/station-three-pieces.mp4)
 
 The practice clip uses [Intel IoT DevKit bottle footage](https://github.com/intel-iot-devkit/sample-videos/blob/57978890822836f2b4743852f04f62fc511757e4/bottle-detection.mp4) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected intervals were edited into a 27.77-second exercise at the original 640 × 360 resolution. The captions follow the three workpieces in the AX editor.
 

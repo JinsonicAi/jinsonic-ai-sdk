@@ -1324,7 +1324,7 @@ SOP 将现场要求拆成可观察的条件。例如：
 
 “检测设置”管理工位共用能力和左右手方向。步骤内的“检查关系”“完成方式”管理当前工序的业务要求。添加手部来源，不会自动把每步变成手部工序。
 
-[![独立检测设置窗口](../../assets/sop/zh-16-detection-settings.png){loading="lazy" decoding="async" width="2459" height="1935"}](../../assets/sop/zh-16-detection-settings.png)
+[![AX650N 工位检测设置中的物件、手部、人员和文字识别（OCR）](../../assets/sop/ax-ocr-zh-settings-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-zh-settings-4k.png)
 
 完整拖入、新增、替换、移除和撤销操作见[工具栏与拖拽](#toolbar-and-drag)。
 
@@ -1854,30 +1854,9 @@ SOP 将现场要求拆成可观察的条件。例如：
 
 ### 6.13 检测设置窗口 {#control-reference--13-检测设置窗口}
 
-按工序需要选择[物件、手部、人员或 OCR 检查](#step-checks)。以下配图演示物件和手部的设置。
+工位可按需接入物件、手部、人员和文字识别（OCR）。接入 OCR 后，在需要的工序里加入文字核对或数值检查。卡片显示当前有几道工序使用它。[配置文字标签和仪表读数](#ocr-labels-and-readings)。
 
-<div class="sop-ui-map sop-ui-map--detail" style="aspect-ratio:137704/92880" markdown="1">
-
-[![图 C10 · 检测设置：物件、手部、可选高级来源](../../assets/sop/zh-16-detection-settings.png){style="position:absolute;max-width:none;width:178.571429%;height:auto;left:-39.285714%;top:-54.166667%;" loading="lazy" decoding="async" width="2459" height="1935"}](../../assets/sop/zh-16-detection-settings.png)
-
-<span class="sop-ui-pin" style="left:3.571429%;top:27.083333%" aria-hidden="true">1</span>
-<span class="sop-ui-pin" style="left:3.571429%;top:52.083333%" aria-hidden="true">2</span>
-<span class="sop-ui-pin" style="left:3.571429%;top:64.583333%" aria-hidden="true">3</span>
-<span class="sop-ui-pin" style="left:3.571429%;top:79.166667%" aria-hidden="true">4</span>
-<span class="sop-ui-pin" style="left:96.428571%;top:91.666667%" aria-hidden="true">5</span>
-
-</div>
-
-<p class="sop-map-caption">图 C10 · 检测设置：物件、手部、可选高级来源。数字是本手册的定位标注，不是网页按钮。点击图片可打开无标注原图；功能说明见下表。</p>
-
-| 图中编号 | 对应位置与功能组 |
-|---|---|
-| **1** | 上方卡片：物件能力与使用工序数 |
-| **2** | 中部卡片：手部识别状态及用途 |
-| **3** | 添加手部识别：未添加时显示 |
-| **4** | 高级设置：按需要更换共用识别来源 |
-| **5** | 返回工序：关闭设置返回编排；不是保存任务 |
-
+[![AX650N 工位检测设置中的物件、手部、人员和文字识别（OCR）](../../assets/sop/ax-ocr-zh-settings-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-zh-settings-4k.png)
 
 | 控件 | 功能 | 注意事项 |
 |---|---|---|
@@ -1886,6 +1865,8 @@ SOP 将现场要求拆成可观察的条件。例如：
 | 左右手：不区分 | 不启用左右限制 | 后续优先使用任意一手 |
 | 左右手：区分 | 启用可区分的手部目标 | 仍需用本人左右实际校对 |
 | 左右对调 | 修正已核对的相反标注 | 相机方向改变后重新核对 |
+| 人员在场 | 接入人体检测 | 在对应工序设置区域以及有人或无人条件 |
+| 文字识别（OCR） | 接入工位共用的 OCR 来源 | 按工序指定文字标签、数值范围或指定数值 |
 | 高级来源设置 | 需要管理共用来源时展开 | 先读影响步骤 |
 | 应用到 N 道工序 | 应用所选来源到列出的使用步骤 | 检查数量和步骤名称，不误当只改当前一步 |
 | 移除未使用来源 | 清理没有被步骤使用的来源 | 先确认未使用，不删除正在引用的能力 |
@@ -2479,7 +2460,7 @@ SOP 将现场要求拆成可观察的条件。例如：
 
 1. 打开 **编辑工序 → 检测设置**，找到 **人员在场**。点 **加入人员检查**，看到 **已添加** 后点 **返回工序**。已有来源可直接返回。若按钮提示设备未安装人体检测或尚未确认支持，请先核对设备能力。
 
-    [![工位检测设置中可以为方案加入人员在场检查。](../../assets/sop/zh-person-source.png){loading="lazy" decoding="async" width="3840" height="3120"}](../../assets/sop/zh-person-source.png)
+    [![AX650N 工位检测设置中的物件、手部、人员和文字识别（OCR）](../../assets/sop/ax-ocr-zh-settings-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-zh-settings-4k.png)
 
 2. 选中需要检查人的工序，点 **本步检查关系 → 编辑 → 添加检查项**。在弹窗中勾选 **人员**，点 **添加所选项**。要检查“有人且夹具就绪”，可以同时勾选人员与已建好的夹具目标，然后把这两条条件设为 **全部同时满足**。
 
@@ -2517,6 +2498,10 @@ SOP 将现场要求拆成可观察的条件。例如：
 #### 9.2.4 OCR 标签与仪表读数 {#ocr-labels-and-readings}
 
 一件包装经过工位时，先看型号是否为 `AB-001`，再看仪表是否在 20 到 25 之间。两处内容都在同一摄像头画面里，可共用一个 OCR 来源。把要求写在各自的工序中，操作员就能看到当前要看哪一处、读到了什么、为什么还在等待。
+
+打开工序工具栏的 **检测设置**。在人员检查下方找到 **文字识别（OCR）**，点 **接入文字识别**，然后返回工序。也可以直接在工序里加入第一个文字核对或数值检查。两种入口共用同一个 OCR 来源。
+
+[![AX650N 工位检测设置中的物件、手部、人员和文字识别（OCR）](../../assets/sop/ax-ocr-zh-settings-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-zh-settings-4k.png)
 
 ##### 9.2.4.1 选择检查方式 {#ocr-conditions}
 
@@ -2773,7 +2758,7 @@ SOP 将现场要求拆成可观察的条件。例如：
 4. 返回工序，确认工具栏出现 **任意一手、左手、右手** 等设备支持的手部入口。
 5. 检查物件识别来源仍然正确。手与物件的配合条件同时需要手部和物件来源。
 
-[![图 1：工位检测设置中的手部识别入口](../../assets/sop/zh-16-detection-settings.png){loading="lazy" decoding="async" width="2459" height="1935"}](../../assets/sop/zh-16-detection-settings.png)
+[![AX650N 工位检测设置中的物件、手部、人员和文字识别（OCR）](../../assets/sop/ax-ocr-zh-settings-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-zh-settings-4k.png)
 
 检测设置为当前工位共用，会随任务保存。添加了识别来源，不等于已经给所有工序添加了手部要求；仍须在相应步骤配置检查。
 
