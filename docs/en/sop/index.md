@@ -10,7 +10,7 @@ This guide is for process engineers, operators, deployment teams, and administra
 |---|---|
 | Watch three workpieces and spot the missing part | [Three-workpiece replay](#three-piece-replay) |
 | Watch the automatic station judge each workpiece | [AX station recording](#rtsp-station-demo) |
-| Check presence, an empty work zone, or arrival followed by departure | [Person presence and departure](#person-presence) |
+| Add checks to the current step as needed | [Objects](#rules-and-regions--2-configure-an-object-check) · [Hands](#hand-checks) · [Person presence](#person-presence) · [OCR labels and meter readings](#ocr-labels-and-readings) |
 | Choose a production mode, trial it, and reconcile the batch | [Production modes](#production-modes) · [Production totals](#production-statistics) |
 | Complete your first SOP with a worked example | [Five-minute quick start](#five-minute-quickstart) |
 | Complete object, hand-action, and operator-review stages | [Toolbox and hand worked example](#five-minute-hand-example) |
@@ -18,8 +18,6 @@ This guide is for process engineers, operators, deployment teams, and administra
 | Record, upload, play, or select a video range | [Video, targets, and recognition](#video-and-recognition) |
 | Draw target boxes, add angles, review misses and duplicate boxes | [Video, targets, and recognition](#video-and-recognition) |
 | Check only selected areas, counts, or object positions | [Rules, regions, and timing](#rules-and-regions) |
-| Match a complete label, check a meter range, or require an exact value | [9.9 OCR Labels and Meter Readings](#ocr-labels-and-readings) |
-| Configure either hand, left/right hands, approach, withdrawal, or a transfer | [Hand operations](#hand-operations) |
 | Drag objects, hands, and regions; understand highlighting, replacement, and undo | [Toolbar and drag-and-drop](#toolbar-and-drag) |
 | Validate, confirm, save, operate, and review history | [Validation, saving, and station operation](#validation-and-operation) |
 | Resolve missing pictures, unavailable buttons, or uncertain results | [Troubleshooting and maintenance](#troubleshooting) |
@@ -1842,6 +1840,8 @@ If no proposal is available, read which evidence is missing. No proposal is not 
 
 ### 6.13 Detection settings dialog {#control-reference--13-detection-settings-dialog}
 
+Choose [object, hand, person, or OCR checks](#step-checks) as the step requires. The illustration below shows the object and hand settings.
+
 <div class="sop-ui-map sop-ui-map--detail" style="aspect-ratio:148400/92880" markdown="1">
 
 [![Figure C10 · Detection settings: objects, hands, and optional advanced sources](../../assets/sop/en-16-detection-settings.png){style="position:absolute;max-width:none;width:178.571429%;height:auto;left:-39.285714%;top:-54.166667%;" loading="lazy" decoding="async" width="2650" height="1935"}](../../assets/sop/en-16-detection-settings.png)
@@ -2414,7 +2414,11 @@ Within one step, several detection conditions can be combined. **Steps finishing
 
 [![Condition combination options in the English interface](../../assets/sop/en-29-combination.png){loading="lazy" decoding="async" width="2650" height="1935"}](../../assets/sop/en-29-combination.png)
 
-### 9.2 Configure an object check {#rules-and-regions--2-configure-an-object-check}
+### 9.2 Choose checks for a step {#step-checks}
+
+Choose each check from what the step must establish. Check the object for a fixture in position, the hand and fixture for an approach, person presence for an occupied work zone, or OCR for a label or meter reading. A step can combine several checks when the process requires them together.
+
+#### 9.2.1 Object checks {#rules-and-regions--2-configure-an-object-check}
 
 1. Open **Step checks → Edit**.
 2. Select an object.
@@ -2427,11 +2431,15 @@ Within one step, several detection conditions can be combined. **Steps finishing
 
 References tell recognition what the object looks like. Conditions define what the step requires. Adding a reference does not automatically create a process requirement.
 
-#### 9.2.1 Quantity requirements
+##### Quantity requirements {#921-quantity-requirements}
 
 Quantity counts detected instances meeting the target, score, region, and other applicable requirements. Test the correct and incorrect physical quantities. Duplicate boxes and confusion between similar objects must be addressed before relying on counts.
 
-#### 9.2.2 Configure person presence, an empty zone, and departure {#person-presence}
+#### 9.2.2 Hand recognition {#hand-checks}
+
+In **Detection settings**, add hand recognition if needed. Return to the step and select either hand, the left hand, or the right hand. To check that a hand approaches a fixture, select the fixture and set the proximity condition. Validate frames from before and after the approach in the same local recording. See [Hand operations](#hand-operations) for the full walkthrough.
+
+#### 9.2.3 Configure person presence, an empty zone, and departure {#person-presence}
 
 Suppose assembly may begin only while someone is at the bench. Define “a person is detected in the work zone.” If departure also matters, add a second step. **Person check** uses the device's person detector and needs no reference image. You can combine it with object and hand conditions.
 
@@ -2471,6 +2479,88 @@ This recording shows how to add the detector to a step. To verify the result, re
 | The camera disconnects before departure or the person detector stops supplying valid observations | Inspect the input status and evidence. The missing interval cannot establish departure. |
 
 For “which hand approaches the fixture,” use [hand actions](#hand-operations). To distinguish workpieces as they enter and leave, see [production mode](#production-modes).
+
+#### 9.2.4 OCR Labels and Meter Readings {#ocr-labels-and-readings}
+
+At a packing station, the first step verifies that the model label reads `AB-001`. The second checks that a meter reads between 20 and 25. Both appear in the same camera view and can share one OCR source. Give each step its own region and acceptance condition so the operator can see what the station is waiting for.
+
+##### 9.2.4.1 Choose the condition {#ocr-conditions}
+
+| Process requirement | Set up the step | Acceptance |
+| --- | --- | --- |
+| A label must read `合格` or show a specific model | Add a text check and enter one expected label | One entire line in the region must match. Neither `不合格` for `合格` nor `AB-0011` for `AB-001` passes. |
+| A reading must be between 20 and 25 | Add a numeric check, choose the range option and enter both bounds | Both 20 and 25 pass. |
+| Pressure must be at most 0.8, or weight at least 5 | Choose the range option and fill in only the relevant bound | An upper bound of 0.8 means ≤ 0.8. A lower bound of 5 means ≥ 5. |
+| A selector must be set to 3 | Choose the exact-value option and enter 3 once | A reading of 3.0 also passes. To require the printed characters `03`, use a text check. |
+
+Text matching preserves case, punctuation, internal spaces and leading zeros. Ordinary spaces at the ends of a line are ignored. Numeric checks accept signed decimal readings. Express a tolerance as the actual permitted band. For example, 23.5 with a tolerance of 0.2 gives a lower bound of 23.3 and an upper bound of 23.7.
+
+##### 9.2.4.2 Load the recording and mark the regions {#ocr-regions}
+
+1. Create a general SOP task or open an existing one. Open the step editor and arrange two steps in order. In the example the step names mean “Verify model label” and “Check meter reading”.
+2. In the video area, upload a local recording that shows both the label and the meter clearly. You can also use an existing local recording. Camera configuration can wait until you prepare the saved task for live operation.
+3. Pause on a sharp frame. Use the region drawing control to outline the model label. Leave a little space around its characters and name the region, for example “Model label”. Keep any other copy of the same text outside the region.
+4. Draw a separate “Meter display” region around the whole reading. Include the sign, decimal point and final digit. Exclude the serial number, date and other displays.
+5. Scrub through the clip. Check frames at the beginning and end of product movement as well as the reference frame. If a digit leaves the box, adjust the region or camera angle before validation.
+
+[![Separate model and meter regions on the AX local-video canvas](../../assets/sop/ax-ocr-regions-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-regions-4k.png)
+
+##### 9.2.4.3 Verify the complete model label {#ocr-label}
+
+1. Select the first step, open its check relationships and add a text check. The editor connects OCR. Object, hand and person checks can be added separately when required.
+2. Select the text condition in the relationship diagram. Enter `AB-001` as the expected text, then move focus out of the field. Check that the diagram displays the full label.
+3. Set the check region to “Model label”. A full-frame check could also match a label elsewhere in the picture.
+4. Validate a clip containing `AB-0011` followed by `AB-001`. The former should leave the step waiting and the latter should pass. For a Chinese status label, try `不合格` followed by `合格`.
+
+[![Expected label and region in the AX step editor](../../assets/sop/ax-ocr-label-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-label-4k.png)
+
+##### 9.2.4.4 Configure the meter range or exact value {#ocr-reading}
+
+1. Select the second step, open its check relationships, add a numeric check and select “Meter display”. The second step has its own condition and region even when it shares OCR with the first step.
+2. Choose the range option and enter `20` for the lower bound and `25` for the upper bound. For a one-sided specification, leave the other bound empty. Supply at least one bound and keep the lower bound at or below the upper bound.
+3. If the meter displays a unit, you can enter its symbol in the display-unit field. Enter bounds in the same unit as the display. For example, if the meter shows kPa, enter kPa values. The unit field does not convert readings.
+4. For a set point or selector position, choose the exact-value option and enter the value once, for example `23.5`. A numeric reading of `23.50` passes and `23.51` waits.
+5. Check the relationship diagram before saving. It should show either the interval 20–25 or an equality condition with 23.5, according to your process.
+
+[![Inclusive lower and upper bounds in the AX step editor](../../assets/sop/ax-ocr-range-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-range-4k.png)
+
+[![One exact numeric value in the AX step editor](../../assets/sop/ax-ocr-exact-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-exact-4k.png)
+
+##### 9.2.4.5 Validate the recording, then run the saved task {#ocr-validation}
+
+1. Use stage validation to test the selected step and clip. Include a correct label, a near match, an in-range reading and an out-of-range reading. Use plan validation with a clip spanning both steps to check their order.
+2. Read the **observed value, requirement and step status** together. A different label or an out-of-range reading keeps the current step waiting. If a number is unreadable or the region contains multiple numeric candidates, inspect the frame and region before you accept the setup.
+3. Finish editing, then save the task in the task editor. Reopen it and check the regions and conditions. Recorded validation is an editing operation and does not contribute to production counts.
+4. For live operation, configure the station's RTSP camera on the saved task. Start the task, open the station view and start a workpiece according to the selected operating mode. Check step order, completion and the outcome for that workpiece. Recheck the regions after moving or zooming the camera.
+
+**Observed on AX650N in a controlled station run**
+
+| What appeared in the recording | What the station did |
+| --- | --- |
+| Model `AB-0011` | The first step waited. The meter step had not started. |
+| Model changed to `AB-001` | The first step passed and the meter step started. |
+| Meter showed `31.0` | The second step waited because 31.0 exceeded 25. |
+| Meter changed to `23.5` | The second step passed. The workpiece was recorded as compliant when finished. |
+
+The editor validated a local file. The controlled live station received the same recording over RTSP. The screenshots and walkthrough below were captured directly from the Chinese-language browser running on the AX650N at 3840 × 2160. The source clip is 4K. The editor on this board plays a 1920 × 1080 preview proxy. The station results above come from the running OCR and SOP components. English captions are available in the player.
+
+The walkthrough trims loading pauses and holds on the recorded region and label settings so you can read the fields.
+
+<video data-sop-demo controls muted playsinline preload="none" width="3840" height="2160" poster="../../assets/sop/ax-ocr-range-4k.png" aria-label="Configure label and numeric checks on AX650N">
+  <source src="../../assets/sop/ax-ocr-workbench-4k.mp4" type="video/mp4">
+  <track kind="captions" srclang="en" label="English" src="../../assets/sop/ax-ocr-workbench-en.vtt" default>
+  <track kind="captions" srclang="zh" label="中文" src="../../assets/sop/ax-ocr-workbench-zh.vtt">
+</video>
+
+##### 9.2.4.6 Investigate a waiting step {#ocr-troubleshooting}
+
+| What you see | What to check |
+| --- | --- |
+| The meter reads `31.0` and the step waits | Read the active bounds. With 20–25 configured, waiting is the expected outcome. Locate the frame showing `23.5` in the recording and check that the same step passes. |
+| The label is visible but the model never matches | Enlarge the original frame. Compare the full line, leading zeros and final character. For `AB-001`, validate rejection of `AB-0011` and acceptance of the correct label. |
+| The editor reports insufficient device storage | Check the partition that holds SOP media on the box. Make room for both the original video and the playback proxy, select the retry control, then confirm that the main player can play and seek before validating a clip. |
+
+[Open the original 4K walkthrough](../../assets/sop/ax-ocr-workbench-4k.mp4)
 
 ### 9.3 Check selected regions {#rules-and-regions--3-check-selected-regions}
 
@@ -2599,88 +2689,6 @@ Open the group heading and change **Any order · Complete one** to **Any order �
 Keep dependent steps in sequential stages. After changes, review names, grouping, ranges, and validation results.
 
 *Example footage and reference views in the screenshots: [wooden-box assembly dataset and CC BY 4.0 credits](#reference--7-sample-and-screenshot-credits).*
-
-### 9.9 OCR Labels and Meter Readings {#ocr-labels-and-readings}
-
-At a packing station, the first step verifies that the model label reads `AB-001`. The second checks that a meter reads between 20 and 25. Both appear in the same camera view and can share one OCR source. Give each step its own region and acceptance condition so the operator can see what the station is waiting for.
-
-#### 9.9.1 Choose the condition {#ocr-conditions}
-
-| Process requirement | Set up the step | Acceptance |
-| --- | --- | --- |
-| A label must read `合格` or show a specific model | Add a text check and enter one expected label | One entire line in the region must match. Neither `不合格` for `合格` nor `AB-0011` for `AB-001` passes. |
-| A reading must be between 20 and 25 | Add a numeric check, choose the range option and enter both bounds | Both 20 and 25 pass. |
-| Pressure must be at most 0.8, or weight at least 5 | Choose the range option and fill in only the relevant bound | An upper bound of 0.8 means ≤ 0.8. A lower bound of 5 means ≥ 5. |
-| A selector must be set to 3 | Choose the exact-value option and enter 3 once | A reading of 3.0 also passes. To require the printed characters `03`, use a text check. |
-
-Text matching preserves case, punctuation, internal spaces and leading zeros. Ordinary spaces at the ends of a line are ignored. Numeric checks accept signed decimal readings. Express a tolerance as the actual permitted band. For example, 23.5 with a tolerance of 0.2 gives a lower bound of 23.3 and an upper bound of 23.7.
-
-#### 9.9.2 Load the recording and mark the regions {#ocr-regions}
-
-1. Create a general SOP task or open an existing one. Open the step editor and arrange two steps in order. In the example the step names mean “Verify model label” and “Check meter reading”.
-2. In the video area, upload a local recording that shows both the label and the meter clearly. You can also use an existing local recording. Camera configuration can wait until you prepare the saved task for live operation.
-3. Pause on a sharp frame. Use the region drawing control to outline the model label. Leave a little space around its characters and name the region, for example “Model label”. Keep any other copy of the same text outside the region.
-4. Draw a separate “Meter display” region around the whole reading. Include the sign, decimal point and final digit. Exclude the serial number, date and other displays.
-5. Scrub through the clip. Check frames at the beginning and end of product movement as well as the reference frame. If a digit leaves the box, adjust the region or camera angle before validation.
-
-[![Separate model and meter regions on the AX local-video canvas](../../assets/sop/ax-ocr-regions-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-regions-4k.png)
-
-#### 9.9.3 Verify the complete model label {#ocr-label}
-
-1. Select the first step, open its check relationships and add a text check. The editor connects OCR. Object, hand and person checks can be added separately when required.
-2. Select the text condition in the relationship diagram. Enter `AB-001` as the expected text, then move focus out of the field. Check that the diagram displays the full label.
-3. Set the check region to “Model label”. A full-frame check could also match a label elsewhere in the picture.
-4. Validate a clip containing `AB-0011` followed by `AB-001`. The former should leave the step waiting and the latter should pass. For a Chinese status label, try `不合格` followed by `合格`.
-
-[![Expected label and region in the AX step editor](../../assets/sop/ax-ocr-label-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-label-4k.png)
-
-#### 9.9.4 Configure the meter range or exact value {#ocr-reading}
-
-1. Select the second step, open its check relationships, add a numeric check and select “Meter display”. The second step has its own condition and region even when it shares OCR with the first step.
-2. Choose the range option and enter `20` for the lower bound and `25` for the upper bound. For a one-sided specification, leave the other bound empty. Supply at least one bound and keep the lower bound at or below the upper bound.
-3. If the meter displays a unit, you can enter its symbol in the display-unit field. Enter bounds in the same unit as the display. For example, if the meter shows kPa, enter kPa values. The unit field does not convert readings.
-4. For a set point or selector position, choose the exact-value option and enter the value once, for example `23.5`. A numeric reading of `23.50` passes and `23.51` waits.
-5. Check the relationship diagram before saving. It should show either the interval 20–25 or an equality condition with 23.5, according to your process.
-
-[![Inclusive lower and upper bounds in the AX step editor](../../assets/sop/ax-ocr-range-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-range-4k.png)
-
-[![One exact numeric value in the AX step editor](../../assets/sop/ax-ocr-exact-4k.png){loading="lazy" decoding="async" width="3840" height="2160"}](../../assets/sop/ax-ocr-exact-4k.png)
-
-#### 9.9.5 Validate the recording, then run the saved task {#ocr-validation}
-
-1. Use stage validation to test the selected step and clip. Include a correct label, a near match, an in-range reading and an out-of-range reading. Use plan validation with a clip spanning both steps to check their order.
-2. Read the **observed value, requirement and step status** together. A different label or an out-of-range reading keeps the current step waiting. If a number is unreadable or the region contains multiple numeric candidates, inspect the frame and region before you accept the setup.
-3. Finish editing, then save the task in the task editor. Reopen it and check the regions and conditions. Recorded validation is an editing operation and does not contribute to production counts.
-4. For live operation, configure the station's RTSP camera on the saved task. Start the task, open the station view and start a workpiece according to the selected operating mode. Check step order, completion and the outcome for that workpiece. Recheck the regions after moving or zooming the camera.
-
-**Observed on AX650N in a controlled station run**
-
-| What appeared in the recording | What the station did |
-| --- | --- |
-| Model `AB-0011` | The first step waited. The meter step had not started. |
-| Model changed to `AB-001` | The first step passed and the meter step started. |
-| Meter showed `31.0` | The second step waited because 31.0 exceeded 25. |
-| Meter changed to `23.5` | The second step passed. The workpiece was recorded as compliant when finished. |
-
-The editor validated a local file. The controlled live station received the same recording over RTSP. The screenshots and walkthrough below were captured directly from the Chinese-language browser running on the AX650N at 3840 × 2160. The source clip is 4K. The editor on this board plays a 1920 × 1080 preview proxy. The station results above come from the running OCR and SOP components. English captions are available in the player.
-
-The walkthrough trims loading pauses and holds on the recorded region and label settings so you can read the fields.
-
-<video data-sop-demo controls muted playsinline preload="none" width="3840" height="2160" poster="../../assets/sop/ax-ocr-range-4k.png" aria-label="Configure label and numeric checks on AX650N">
-  <source src="../../assets/sop/ax-ocr-workbench-4k.mp4" type="video/mp4">
-  <track kind="captions" srclang="en" label="English" src="../../assets/sop/ax-ocr-workbench-en.vtt" default>
-  <track kind="captions" srclang="zh" label="中文" src="../../assets/sop/ax-ocr-workbench-zh.vtt">
-</video>
-
-#### 9.9.6 Investigate a waiting step {#ocr-troubleshooting}
-
-| What you see | What to check |
-| --- | --- |
-| The meter reads `31.0` and the step waits | Read the active bounds. With 20–25 configured, waiting is the expected outcome. Locate the frame showing `23.5` in the recording and check that the same step passes. |
-| The label is visible but the model never matches | Enlarge the original frame. Compare the full line, leading zeros and final character. For `AB-001`, validate rejection of `AB-0011` and acceptance of the correct label. |
-| The editor reports insufficient device storage | Check the partition that holds SOP media on the box. Make room for both the original video and the playback proxy, select the retry control, then confirm that the main player can play and seek before validating a clip. |
-
-[Open the original 4K walkthrough](../../assets/sop/ax-ocr-workbench-4k.mp4)
 
 **Next: [Hand operations →](#hand-operations)**
 
