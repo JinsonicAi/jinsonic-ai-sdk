@@ -2,6 +2,8 @@
 
 [简体中文](../../zh/sop/index.md)
 
+For a model label, status text, meter range or exact set point, follow the [OCR label and meter walkthrough](ocr/index.md) from setup through recorded validation and station acceptance.
+
 This guide is for process engineers, operators, deployment teams, and administrators using AIBox SOP for the first time. Object-only and hand-plus-object worked examples take you through **preparing a local video → selecting a target → improving recognition → defining steps → validating stages → validating the plan → saving → configuring the live camera → station operation**. You do not need to write code, rule expressions, or JSON.
 
 **Read chapter 1 to understand the system, then follow the complete [five-minute example in chapter 2](#five-minute-quickstart). Consult the tool details afterward as needed.** All chapters are on this page. Use the table of contents on the right or the links below to jump directly to a section.

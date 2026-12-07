@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Give the label and meter separate regions in the local recording. This frame shows AB-0011.
+
+00:00:04.000 --> 00:00:08.000
+Later, the same regions enclose AB-001 and 23.5.
+
+00:00:08.000 --> 00:00:15.000
+Step 1 checks one complete line. Enter AB-001 and select the model-label region.
+
+00:00:15.000 --> 00:00:21.000
+Step 2 checks the meter region. Select the range option and enter 20 and 25.
+
+00:00:21.000 --> 00:00:26.000
+Both endpoints count. For a one-sided limit, fill in only the required bound.
+
+00:00:26.000 --> 00:00:31.000
+To check a set point, switch to the exact-value option.
+
+00:00:31.000 --> 00:00:37.000
+Enter 23.5 once. Verify that the relationship diagram shows an equality check for 23.5.

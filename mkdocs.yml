@@ -117,6 +117,7 @@ nav:
       - 设备开箱与快速上手: zh/device-onboarding.md
       - AI 助手使用说明: zh/ai-assistant/index.md
       - SOP 系统用户手册: zh/sop/index.md
+      - OCR 标签与仪表读数: zh/sop/ocr/index.md
       - SDK 开发指南: zh/sdk-guide.md
       - OpenAPI 对接协议: zh/reference/openapi-protocol.md
       - Web 用户使用手册: zh/user-manual/index.md
@@ -139,6 +140,7 @@ nav:
       - Device Onboarding & Quick Start: en/device-onboarding.md
       - AI Assistant User Guide: en/ai-assistant/index.md
       - SOP User Manual: en/sop/index.md
+      - OCR Labels and Meter Readings: en/sop/ocr/index.md
       - SDK Development Guide: en/sdk-guide.md
       - OpenAPI Integration Protocol: en/reference/openapi-protocol.md
       - Web User Manual: en/user-manual/index.md
