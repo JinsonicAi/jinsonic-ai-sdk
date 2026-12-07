@@ -70,4 +70,12 @@ The walkthrough trims loading pauses and holds on the recorded region and label 
   <track kind="captions" srclang="zh" label="中文" src="../../../assets/sop/ax-ocr-workbench-zh.vtt">
 </video>
 
+## 6. Investigate a waiting step
+
+| What you see | What to check |
+| --- | --- |
+| The meter reads `31.0` and the step waits | Read the active bounds. With 20–25 configured, waiting is the expected outcome. Locate the frame showing `23.5` in the recording and check that the same step passes. |
+| The label is visible but the model never matches | Enlarge the original frame. Compare the full line, leading zeros and final character. For `AB-001`, validate rejection of `AB-0011` and acceptance of the correct label. |
+| The editor reports insufficient device storage | Check the partition that holds SOP media on the box. Make room for both the original video and the playback proxy, select the retry control, then confirm that the main player can play and seek before validating a clip. |
+
 [Open the original 4K walkthrough](../../../assets/sop/ax-ocr-workbench-4k.mp4) · [Back to the SOP System User Manual](../index.md)
