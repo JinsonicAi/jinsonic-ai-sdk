@@ -120,6 +120,7 @@ nav:
       - SDK 开发指南: zh/sdk-guide.md
       - OpenAPI 对接协议: zh/reference/openapi-protocol.md
       - Web 用户使用手册: zh/user-manual/index.md
+      - AIBOX Workbench 使用说明: zh/workbench/index.md
       - 云端管理平台使用说明: zh/cloud-platform/index.md
       - 运行位置与部署: zh/runtime-location.md
       - 插件开发: zh/plugin-development.md
@@ -142,6 +143,7 @@ nav:
       - SDK Development Guide: en/sdk-guide.md
       - OpenAPI Integration Protocol: en/reference/openapi-protocol.md
       - Web User Manual: en/user-manual/index.md
+      - AIBOX Workbench User Guide: en/workbench/index.md
       - Cloud Management Platform Guide: en/cloud-platform/index.md
       - Runtime Location and Deployment: en/runtime-location.md
       - Plugin Development: en/plugin-development.md

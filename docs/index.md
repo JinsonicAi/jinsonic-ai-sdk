@@ -187,6 +187,7 @@ flowchart LR
 | [快速开始](zh/quickstart.md) | 获取 SDK、编译、部署、创建任务、验证结果 | 全部 |
 | [SDK 开发指南](zh/sdk-guide.md) | 架构、接口、报警协议、Demo、排障 | 算法 / 平台工程师 |
 | [Web 用户手册](zh/user-manual/index.md) | 平台界面操作与任务管理 | 交付 / 运维 |
+| [AIBOX Workbench 多设备工作台](zh/workbench/index.md) | 在一台电脑上接入多台盒子，分组预览、处理报警和回放录像 | 值班 / 运维 |
 | [SOP 系统用户手册](zh/sop/index.md) | 目标与手部、区域与时间、工序编排、阶段/方案验证、保存与工位运行 | 工艺配置 / 操作员 / 交付运维 |
 | [运行位置与部署](zh/runtime-location.md) | AX / RK / AXCL 运行位置与部署形态 | 平台 / 交付工程师 |
 | [插件开发](zh/plugin-development.md) | 节点生命周期、工程结构、配置表单 | 算法工程师 |

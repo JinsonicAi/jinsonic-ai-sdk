@@ -1,4 +1,4 @@
-/* Original SOP screenshots: accessible, local, lossless image viewing. */
+/* Original SOP and Workbench screenshots: accessible, local, lossless image viewing. */
 (() => {
   const words = {
     zh: { title: '截图原图', fit: '适应窗口', original: '原图 100%', minus: '缩小', plus: '放大', close: '关闭', loading: '正在载入原图…', error: '原图未能载入，请关闭后重新打开。' },
@@ -9,9 +9,9 @@
     const anchor = event.target.closest?.('.md-typeset a');
     if (!anchor?.querySelector('img') || !anchor.closest('article')) return;
     const source = new URL(anchor.href, location.href);
-    if (source.origin !== location.origin || !/\/assets\/sop\/[^/]+\.(?:png|jpe?g)$/i.test(source.pathname) || !HTMLDialogElement.prototype.showModal) return;
+    if (source.origin !== location.origin || !/\/assets\/(?:sop|workbench)\/[^/]+\.(?:png|jpe?g)$/i.test(source.pathname) || !HTMLDialogElement.prototype.showModal) return;
     event.preventDefault();
-    const copy = words[/\/en\/sop(?:\/|$)/.test(location.pathname) ? 'en' : 'zh'];
+    const copy = words[/\/en\/(?:sop|workbench)(?:\/|$)/.test(location.pathname) ? 'en' : 'zh'];
     const dialog = document.createElement('dialog');
     dialog.className = 'sop-image-viewer';
     dialog.setAttribute('aria-label', copy.title);

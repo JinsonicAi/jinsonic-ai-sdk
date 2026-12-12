@@ -187,6 +187,7 @@ flowchart LR
 | [Quick Start](quickstart.md) | Get the SDK, build, deploy, create tasks, and validate results | Everyone |
 | [SDK Development Guide](sdk-guide.md) | Architecture, interfaces, alarm protocol, demos, troubleshooting | Algorithm / platform engineers |
 | [Web User Manual](user-manual/index.md) | Platform UI operations and task management | Delivery / operations |
+| [AIBOX Workbench](workbench/index.md) | Connect multiple devices on one computer, group tasks, monitor video, review alarms and play recordings | Operators / administrators |
 | [SOP User Manual](sop/index.md) | Targets and hands, regions and timing, step authoring, stage/plan validation, saving, and station operation | Process staff / operators / deployment teams |
 | [Runtime Location and Deployment](runtime-location.md) | AX / RK / AXCL runtime locations and deployment forms | Platform / delivery engineers |
 | [Plugin Development](plugin-development.md) | Node lifecycle, project structure, configuration forms | Algorithm engineers |
