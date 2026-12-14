@@ -19,15 +19,18 @@
 #include "YOLOV5FACE.hpp"
 
 namespace {
-// AX/RK RGB stride is in pixels. Validate the actual accessed span before
-// passing it to OpenCV; row padding must never be interpreted as image pixels.
+// AXVideoFrame::stride() is the pixel stride of frames allocated by the
+// runtime. The raw descriptor uses pixels for allocations and RK output,
+// and bytes for AX/AXCL CSC output.
 size_t host_rgb_step(const std::shared_ptr<AXVideoFrame>& frame, int width, int height) {
 	if (!frame || !frame->raw() || width <= 0 || height <= 0 ||
 		width > 8192 || height > 8192 || frame->raw()->enImgFormat != AX_FORMAT_RGB888 ||
 		frame->width() != static_cast<uint32_t>(width) || frame->height() != height) return 0;
-	const size_t stride = frame->raw()->u32PicStride[0];
-	if (stride < static_cast<size_t>(width) || stride > 32768) return 0;
-	const size_t step = stride * 3;
+	const size_t pixels = frame->stride();
+	if (pixels < static_cast<size_t>(width) || pixels > 32768) return 0;
+	const size_t step = pixels * 3;
+	const size_t raw_stride = frame->raw()->u32PicStride[0];
+	if (raw_stride != pixels && raw_stride != step) return 0;
 	const size_t span = step * static_cast<size_t>(height - 1) + static_cast<size_t>(width) * 3;
 	return jdk_plugin::frame_has_host_memory(frame, span) ? step : 0;
 }
