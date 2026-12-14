@@ -4,7 +4,7 @@
 
 AIBOX Workbench lets you monitor multiple devices from one computer. Each device captures video, runs analytics and makes recordings. You can minimize Workbench during a shift. Closing the main window ends local synchronization and previews. Tasks already running on the devices continue.
 
-This guide uses **version 1.0.5**. Follow the example to connect two devices called East Gate and Warehouse, group their channels and find a recording that covers an alarm. The screenshots show the actual Workbench interface with sample data. Click any image to inspect the **3840 × 2160** original. Use your own device addresses, accounts and certificate fingerprints.
+The installation steps use **version 1.0.7**. Follow the example to connect two devices called East Gate and Warehouse, group their channels and find a recording that covers an alarm. The screenshots show Workbench 1.0.5 with sample data. Click any image to inspect the **3840 × 2160** original. Use your own device addresses, accounts and certificate fingerprints.
 
 | Goal | Start here |
 | --- | --- |
@@ -17,13 +17,17 @@ This guide uses **version 1.0.5**. Follow the example to connect two devices cal
 
 Choose the package for your computer's operating system and processor. Before upgrading, [back up the workstation](#maintenance) and make sure the previous application has exited.
 
-| Computer | Package for 1.0.5 | How to start |
+| Computer | Package for 1.0.7 | Install and launch |
 | --- | --- | --- |
-| Windows x64 | `AIBOX-Workbench-1.0.5-Windows-x64-Setup.exe` | Run the installer for the current user, then use the desktop or Start menu shortcut. |
-| macOS with Apple silicon | `AIBOX-Workbench-1.0.5-macOS-arm64.zip` | Unzip the archive and open `AIBOX Workbench.app`. |
-| Linux x64 | `AIBOX-Workbench-1.0.5-Linux-x64.tar.gz` | Extract the entire archive, keep the directory intact and run `AIBOX Workbench`. |
+| Windows x64 | `AIBOX-Workbench-1.0.7-Windows-x64-Setup.exe` | Run the installer for the current user, then use the desktop or Start menu shortcut. |
+| macOS with Apple silicon | `AIBOX-Workbench-1.0.7-macOS-arm64.dmg` | Double-click the disk image, drag **AIBOX Workbench.app** to **Applications**, eject the image and launch the app from Applications. |
+| Linux x64 (Debian / Ubuntu) | `AIBOX-Workbench-1.0.7-Linux-x64.deb` | Run the command below in the directory containing the package. Open Workbench from the applications menu or run `aibox-workbench`. |
 
-Look for `v1.0.5` in the window title and on the sign-in screen. After signing in, select the user icon at the top right. The version appears at the top of **Account management** for administrators and **My account** for operators. Launching Workbench a second time brings the existing window forward. If the version is older than expected, quit the running instance and open the new installation.
+```sh
+sudo apt install ./AIBOX-Workbench-1.0.7-Linux-x64.deb
+```
+
+Look for `v1.0.7` in the window title and on the sign-in screen. After signing in, select the user icon at the top right. The version appears at the top of **Account management** for administrators and **My account** for operators. Launching Workbench a second time brings the existing window forward. If the version is older than expected, quit the running instance and open the new installation.
 
 ## 2. Create local accounts and assign roles { #accounts }
 
