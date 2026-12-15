@@ -233,20 +233,20 @@ If you uploaded the example, continue to 2.2. Configure the camera when recordin
 
 **Checkpoint:** the current step contains the mallet and one reference. Reference count is not the required number of physical mallets. The first step may initially use visual checks plus operator review; explicitly change it to automatic in 2.3.
 
-#### 2.2.3 Save the practice task and reopen it
+#### 2.2.3 Select the target and check the sampling interval
 
-1. Check that the local video and the primary mallet reference are present.
-2. Click the editor footer **Done**. If the SOP node window remains open, click **Confirm**; if you are already at the task canvas, continue.
-3. Click **Save** on the outer task toolbar and wait for success before refreshing.
-4. Reopen **SOP Workflow → Edit steps → Targets**, then select the mallet.
+1. Open **Targets** and select the **rubber mallet** in the current step. Look for the target name, **Improve** and **1 image every 30 frames** above the video.
+2. In a new draft or a saved task, you can check the current local recording without leaving the editor, saving the task or setting up a station camera. Wait for the primary reference image to load, then continue below.
+3. Use **Improve** to review individual detections. Use **Validate plan** to check the entire workflow. Neither action starts the station or saves the task automatically.
 
-[![Figure 2-6: the outer task Save action](../../assets/sop/en-23-save-task.png){loading="lazy" decoding="async" width="2650" height="1935"}](../../assets/sop/en-23-save-task.png)
+??? tip "When you want to keep your changes"
+    Select **Done** to return to the task editor. If the node settings window appears, select **Confirm**. Select **Save** on the task canvas toolbar and wait for confirmation.
 
-**Checkpoint:** reopen the task and verify that the original recording plays and the primary reference is visible. Recording checks use the local file and work with the station camera unset.
+    [![Figure 2-6: the outer task Save action](../../assets/sop/en-23-save-task.png){loading="lazy" decoding="async" width="2650" height="1935"}](../../assets/sop/en-23-save-task.png)
 
 #### 2.2.4 Scan and inspect actual pictures
 
-1. In **Targets**, select the mallet and **1 image every 30 frames**. At this video's 15 fps, that is approximately one image every two seconds.
+1. Keep **1 image every 30 frames**. At this video's 15 fps, that gives one image every two seconds.
 2. Check the main range is **0–60 seconds**, then click **Improve** (accessible label **Improve recognition**).
 3. Wait for results. This run generates **30/30 detection images**; that is processing progress, not 30 human-accepted images.
 4. Select thumbnails and inspect the original image below. Check the actual object position, missed detections, duplicates, and boxes on other tools. Scroll the thumbnail strip to inspect later times too.
