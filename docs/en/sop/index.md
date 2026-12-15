@@ -236,7 +236,7 @@ If you uploaded the example, continue to 2.2. Configure the camera when recordin
 #### 2.2.3 Select the target and check the sampling interval
 
 1. Open **Targets** and select the **rubber mallet** in the current step. Look for the target name, **Improve** and **1 image every 30 frames** above the video.
-2. In a new draft or a saved task, you can check the current local recording without leaving the editor, saving the task or setting up a station camera. Wait for the primary reference image to load, then continue below.
+2. In a new draft or a saved task, you can check the current local recording without leaving the editor, saving the task or setting up a station camera. The original recording must be **12–300 seconds** long. You can check just a section of it. Wait for the primary reference image to load, then continue below.
 3. Use **Improve** to review individual detections. Use **Validate plan** to check the entire workflow. Neither action starts the station or saves the task automatically.
 
 ??? tip "When you want to keep your changes"
